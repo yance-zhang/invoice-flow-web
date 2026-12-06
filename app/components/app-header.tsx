@@ -7,7 +7,6 @@ import { FileCheck2, FileStack, Inbox, ScanLine } from "lucide-react";
 const navigation = [
   { href: "/", label: "Emails", icon: Inbox },
   { href: "/attachments", label: "Attachments", icon: FileStack },
-  { href: "/ocr", label: "OCR comparison", icon: ScanLine },
 ];
 
 export function AppHeader() {
@@ -16,15 +15,24 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 text-slate-900">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 text-slate-900"
+        >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
             <FileCheck2 className="h-5 w-5" />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">InvoiceFlow</span>
+          <span className="text-[15px] font-semibold tracking-tight">
+            InvoiceFlow
+          </span>
         </Link>
-        <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Main navigation">
+        <nav
+          className="flex items-center gap-1 overflow-x-auto"
+          aria-label="Main navigation"
+        >
           {navigation.map(({ href, label, icon: Icon }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const active =
+              href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
